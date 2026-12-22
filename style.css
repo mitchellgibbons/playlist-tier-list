@@ -1,0 +1,103 @@
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0 auto;
+  max-width: 960px;
+  padding: 16px;
+  background: #121212;
+  color: #eee;
+}
+
+header p { color: #aaa; }
+
+form { display: flex; gap: 8px; }
+input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background: #1e1e1e;
+  color: #eee;
+}
+button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #1db954;
+  color: #000;
+  font-weight: 600;
+  cursor: pointer;
+}
+#status { min-height: 1.2em; color: #f5c518; }
+
+.tier-row {
+  display: flex;
+  border: 1px solid #333;
+  margin-bottom: 4px;
+  min-height: 92px;
+}
+.tier-label {
+  width: 72px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 800;
+  color: #000;
+}
+.row-items {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  align-content: flex-start;
+}
+#pool { border: 1px dashed #444; min-height: 92px; }
+.row-items.drag-over { background: #1e2b22; }
+
+.tile {
+  width: 84px;
+  cursor: grab;
+  text-align: center;
+}
+.tile img {
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+  pointer-events: none;
+}
+.tile span {
+  display: block;
+  font-size: 11px;
+  line-height: 1.2;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tile.selected { outline: 2px solid #1db954; border-radius: 6px; }
+
+.actions { display: flex; gap: 8px; margin: 16px 0 80px; }
+#reset { background: #333; color: #eee; }
+
+#player {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #1e1e1e;
+  border-top: 1px solid #333;
+}
+#player[hidden] { display: none; }
+#player img { width: 48px; height: 48px; border-radius: 6px; }
+#player div { display: flex; flex-direction: column; min-width: 0; }
+#player span { color: #aaa; font-size: 13px; }
+#player audio { flex: 1; min-width: 120px; }
+#player-close { background: none; color: #eee; }

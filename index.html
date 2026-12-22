@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playlist Tier List</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Playlist Tier List</h1>
+  <p>Paste a Spotify playlist link. Every song becomes a tile. Drag them into tiers.</p>
+  <form id="import-form">
+    <input id="playlist-url" type="url" placeholder="https://open.spotify.com/playlist/..." required>
+    <button type="submit">Load playlist</button>
+  </form>
+  <p id="status"></p>
+</header>
+
+<main>
+  <div id="board"></div>
+
+  <h2>Unranked</h2>
+  <div id="pool" class="row-items"></div>
+
+  <div class="actions">
+    <button id="download">Download image</button>
+    <button id="reset">Reset</button>
+  </div>
+</main>
+
+<div id="player" hidden>
+  <img id="player-art" alt="">
+  <div>
+    <strong id="player-title"></strong>
+    <span id="player-artist"></span>
+  </div>
+  <audio id="player-audio" controls></audio>
+  <button id="player-close">✕</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
